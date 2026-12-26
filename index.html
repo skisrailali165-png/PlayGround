@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#101a1d">
+  <title>JAPAN LIFE — Mountain Drive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world" aria-label="Japan Life driving game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">日</span><span>JAPAN<span class="brand-light"> LIFE</span><small>FUJI COAST · FREE ROAM</small></span></div>
+      <div class="location"><i></i><span id="location">HAKONE MOUNTAIN PASS</span><small id="weather">CLEAR · 18°</small></div>
+      <button id="phone-button" class="phone-button" title="Open phone"><span>▣</span><b>PHONE</b><kbd>Q</kbd></button>
+    </header>
+    <section class="mission-card glass">
+      <div class="eyebrow"><span class="live-dot"></span> YOUR DAY IN JAPAN</div>
+      <h1 id="mission-title">A day beyond<br>the mountains.</h1>
+      <p id="mission-copy">Your friend Yuki is waiting down the coast. Take the scenic route.</p>
+      <div class="mission-progress"><span id="mission-distance">12.4 km to the coast</span><span>↗</span></div>
+      <div class="progress-track"><i id="progress-fill"></i></div>
+    </section>
+    <aside class="right-stack">
+      <div class="map-card glass"><div class="map-head"><span>YOUR ROUTE</span><span class="map-live">● LIVE</span></div><canvas id="minimap" width="190" height="130"></canvas><div class="map-foot"><span>富士山 <b>FUJI PASS</b></span><span id="map-speed">0 KM/H</span></div></div>
+      <div class="radio glass"><span class="radio-icon">♫</span><div><b>DRIVE SOUNDTRACK</b><small>City Lights <i>—</i> Tokyo Nights</small></div><span class="eq">▂▅▃</span></div>
+    </aside>
+    <div class="bottom-left"><div class="speed-card glass"><div><strong id="speed">000</strong><span>KM/H</span></div><div class="gear"><b id="gear">P</b><small>GEAR</small></div><div class="fuel"><span>FUEL</span><div><i id="fuel-fill"></i></div></div></div><div class="car-label"><span id="car-name">KIRIN GT-R</span><small id="car-sub">SPORT · 2025</small></div></div>
+    <div class="bottom-center"><span class="key-help"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> DRIVE</span><span class="key-help"><kbd>SPACE</kbd> HANDBRAKE</span><span class="key-help"><kbd>E</kbd> INTERACT</span><span class="key-help"><kbd>C</kbd> CHANGE CAR</span></div>
+    <div id="interaction" class="interaction glass hidden"><span class="interact-icon">↗</span><div><b id="interaction-title">KONBINI</b><small id="interaction-copy">Pull over to visit</small></div><kbd>E</kbd></div>
+    <div id="toast" class="toast"></div>
+    <div id="phone-overlay" class="overlay hidden"><div class="phone-panel glass"><button class="close" data-close>×</button><div class="phone-status">9:41 <span>●●● ▰</span></div><div class="phone-kicker">MONDAY · HAKONE</div><h2>Messages</h2><div class="contact"><div class="avatar">ゆ</div><div><b>Yuki Tanaka</b><small>Online · your girlfriend</small></div><button id="call-yuki" class="call">☎</button></div><div class="chat-bubble">Hey! The ocean looks unreal today 🌊<br>Come meet me at the little beach café?</div><div class="chat-time">YUKI · 2 MIN AGO</div><div class="contact friend"><div class="avatar blue">R</div><div><b>Ren Sato</b><small>Sent you a route</small></div><span>›</span></div><div class="chat-bubble friend-bubble">Take the old pass road. Best views of Fuji! 🗻</div><button id="route-btn" class="route-button">✦ &nbsp; SET YUKI'S CAFE AS DESTINATION</button><div class="phone-note">Your friends are just a call away.</div></div></div>
+    <div id="shop-overlay" class="overlay hidden"><div class="shop-panel glass"><button class="close" data-close>×</button><div class="shop-kicker">HAKONE · LOCAL BUSINESS</div><h2 id="shop-title">Mountain Stop</h2><p id="shop-desc">A cozy roadside stop for the essentials.</p><div id="shop-items" class="shop-items"></div><div class="wallet">WALLET <b id="cash">¥ 18,400</b></div></div></div>
+    <div id="start-screen" class="overlay start-overlay"><div class="start-card glass"><div class="start-overline">AN OPEN-ROAD JAPAN ADVENTURE</div><h1>Find your<br><em>own way.</em></h1><p>From the quiet mountain passes to the sunlit Pacific coast. The road is yours.</p><div class="start-facts"><span>🗻 &nbsp; MOUNTAIN PASS</span><span>🌊 &nbsp; PACIFIC COAST</span><span>🚘 &nbsp; 6 CARS TO DRIVE</span></div><button id="start-button">START YOUR DRIVE <span>→</span></button><small>WASD TO DRIVE · Q TO CALL · E TO EXPLORE</small></div><div class="start-credit">JAPAN LIFE <span>·</span> A LITTLE ESCAPE, ANYWHERE.</div></div>
+    <div class="mobile-controls"><button id="mobile-left">◀</button><button id="mobile-brake">▼</button><button id="mobile-right">▶</button><button id="mobile-gas">▲</button></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
