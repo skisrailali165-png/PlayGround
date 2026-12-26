@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111c1e" />
+  <title>Shizuku — Japan, at your own pace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="world" aria-label="Driving through the Japanese countryside"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Shizuku home"><span class="brand-mark">雫</span><span>SHIZUKU<small>JAPAN • OPEN ROADS</small></span></a>
+      <div class="weather"><span class="weather-icon">☀</span><span>HAKONE, KANAGAWA<small>Late afternoon · 18°</small></span></div>
+      <div class="wallet"><span class="coin">¥</span><span id="money">¥ 128,400</span><button class="icon-button" id="map-button" title="Open map">⌖</button></div>
+    </header>
+    <section class="drive-hud" aria-label="Driving information">
+      <div class="speed-card"><div class="speed-number"><span id="speed">0</span><small>km/h</small></div><div class="speed-label">CURRENT SPEED</div><div class="gear"><span id="gear">P</span><span>GEAR</span></div><div class="speedometer"><i id="speed-fill"></i></div></div>
+      <div class="route-card"><div class="route-kicker"><span class="live-dot"></span> YOUR LITTLE GETAWAY</div><div class="route-title" id="route-title">The old Hakone road</div><div class="route-sub" id="route-sub">Ashinoko Lake <span>·</span> 2.4 km</div><div class="route-line"><i></i><span>SCENIC ROUTE 01</span></div></div>
+    </section>
+    <div class="location-toast" id="location-toast"><span>✦</span><b>Lake Ashi overlook</b><small>One of those moments worth slowing down for.</small></div>
+    <div class="drive-hint" id="drive-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <span>to drive</span><i></i><kbd>E</kbd> <span>interact</span></div>
+    <div class="phone-call" id="phone-call"><div class="call-avatar" id="call-avatar">美</div><div class="call-copy"><small>INCOMING CALL · MIKA</small><b id="call-text">Hey! Are you near the lake yet?</b></div><button id="answer-call" aria-label="Answer call">↗</button><button id="decline-call" aria-label="Decline call">×</button></div>
+    <nav class="bottom-nav" aria-label="Game actions">
+      <button class="nav-action" id="phone-button"><span class="nav-icon">◔</span><span>Phone</span><i class="notification"></i></button>
+      <button class="nav-action" id="wardrobe-button"><span class="nav-icon">♧</span><span>Wardrobe</span></button>
+      <button class="nav-action" id="garage-button"><span class="nav-icon">⌁</span><span>Garage</span></button>
+      <div class="nav-divider"></div>
+      <button class="nav-action primary-action" id="interact-button"><span class="nav-icon">↗</span><span>Explore</span><kbd>E</kbd></button>
+    </nav>
+    <div class="damage-meter"><span class="damage-icon">✳</span><div><small>VEHICLE CONDITION</small><b><i id="damage-fill"></i></b></div><strong id="condition">100%</strong></div>
+    <div class="mobile-controls"><button data-key="a">‹</button><button data-key="w">▲</button><button data-key="d">›</button><button data-key="s">▼</button></div>
+    <div class="modal-backdrop" id="modal-backdrop"><section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" id="modal-close" aria-label="Close">×</button><div class="modal-eyebrow" id="modal-eyebrow">HAKONE · KANAGAWA</div><h1 id="modal-title">A little room to roam.</h1><p class="modal-description" id="modal-description">Take the long way. The best things in Japan aren't on the itinerary.</p><div class="modal-content" id="modal-content"></div><div class="modal-footer" id="modal-footer"></div></section></div>
+    <div class="toast-message" id="toast-message"></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
