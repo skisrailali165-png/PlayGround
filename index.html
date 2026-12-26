@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#101a25" />
+  <title>Shiosai — A drive through Japan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Shiosai home"><span class="brand-mark">潮</span><span>SHIOSAI<small>JAPAN · OPEN ROADS</small></span></a>
+      <div class="top-center"><span class="live-dot"></span><span>HAKONE COASTAL ROUTE</span><i></i><span id="weather">CLEAR · 18°C</span></div>
+      <div class="wallet"><span class="coin">¥</span><span id="money">12,450</span><button class="icon-btn" id="settingsBtn" title="Settings">⚙</button></div>
+    </header>
+
+    <section class="game-layout">
+      <div class="scene-wrap">
+        <canvas id="scene" aria-label="Drive through a scenic Japanese coastal road"></canvas>
+        <div class="scene-vignette"></div>
+        <div class="scene-topline"><div class="location"><span class="location-pin">⌖</span><span><b id="locationName">IZU COAST</b><small id="locationSub">Prefectural Route 135 · Shizuoka</small></span></div><div class="time-chip"><span>☀</span> 14:32</div></div>
+        <div class="objective"><span class="objective-icon">✦</span><span><small>SCENIC DRIVE</small><b id="objectiveText">Reach the ocean lookout</b></span><div class="objective-progress"><span id="objectiveProgress"></span></div></div>
+        <div class="speed-card"><div><strong id="speed">000</strong><small>KM/H</small></div><div class="speed-meter"><i id="speedMeter"></i></div><span class="gear">D</span></div>
+        <div class="mini-map"><canvas id="map" width="148" height="104"></canvas><span class="map-label">ROUTE 135</span><span class="map-pin">▲</span></div>
+        <div class="drive-hint" id="driveHint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>to drive</span><b>·</b><kbd>SPACE</kbd><span>handbrake</span></div>
+        <div class="toast" id="toast"></div>
+        <div class="crash-overlay" id="crashOverlay"><div class="crash-card"><span class="crash-icon">!</span><p class="eyebrow">A LITTLE BUMP</p><h2>Take it easy, driver.</h2><p>You left the road. Your car is okay—let's get back on the coast.</p><button class="primary-btn" id="recoverBtn">Back on the road <span>→</span></button></div></div>
+        <div class="phone-overlay" id="phoneOverlay"><div class="call-card"><button class="close-btn" id="closeCall">×</button><div class="caller-avatar">美</div><div class="call-status"><span class="live-dot"></span> INCOMING CALL · MOBILE</div><h2>Mika Tanaka</h2><p class="call-sub">Your favorite co-driver</p><div class="chat-bubble" id="callMessage">Hey! The sea looks incredible today. Can you pick me up by the little beach café?</div><div class="call-actions"><button class="decline-btn" id="declineCall">✕<small>Later</small></button><button class="answer-btn" id="answerCall">☎<small>Answer</small></button></div></div></div>
+        <div class="panel-overlay" id="panelOverlay"><section class="shop-panel"><button class="close-btn" id="closePanel">×</button><div class="panel-kicker" id="panelKicker">THE LOCAL GARAGE</div><h2 id="panelTitle">Choose your ride</h2><p id="panelDescription">Made for the long way around.</p><div class="choice-grid" id="choices"></div><div class="panel-footer"><span id="panelNote">Your current ride is ready.</span><button id="panelAction" class="primary-btn">Take this car <span>→</span></button></div></section></div>
+        <div class="message-pop" id="messagePop"><div class="message-avatar">美</div><span><b>Mika</b><small id="messageText">That view is so pretty! ♡</small></span><button id="dismissMessage">×</button></div>
+        <div class="touch-controls"><button data-control="left">◀</button><button data-control="brake">▼</button><button data-control="gas">▲</button><button data-control="right">▶</button></div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="profile-row"><div class="driver-avatar"><span>悠</span><i></i></div><div><p class="eyebrow">YOUR STORY</p><h1>Yuki Sato</h1><p class="subtle">Local explorer <span>·</span> Level 04</p></div><button id="profileBtn" class="tiny-more">···</button></div>
+        <div class="ride-card"><div class="ride-label"><span>YOUR RIDE</span><span class="condition"><i></i> PRISTINE</span></div><div class="car-name" id="carName">Nissan GT-R <span>R35 · 2022</span></div><div class="car-art"><div class="car-shadow"></div><div class="car-body"><div class="car-roof"></div><div class="car-glass"></div><div class="car-hood"></div><div class="car-wheel wheel-l"></div><div class="car-wheel wheel-r"></div><div class="car-light"></div></div></div><div class="car-stats"><div><span>POWER</span><b id="carPower">565 <small>HP</small></b></div><div><span>TOP SPEED</span><b id="carTop">315 <small>KM/H</small></b></div><div><span>DRIVE</span><b id="carDrive">AWD</b></div></div><button class="outline-btn" id="garageBtn">Visit the garage <span>↗</span></button></div>
+        <div class="section-heading"><h3>YOUR PHONE</h3><span class="section-action">1 new message</span></div>
+        <button class="phone-row" id="phoneBtn"><div class="phone-icon">◉<i></i></div><div><b>Mika Tanaka</b><small id="phonePreview">Hey! The sea looks incredible today...</small></div><span class="phone-time">now</span><span class="unread-dot"></span></button>
+        <div class="section-heading stops-heading"><h3>NEARBY STOPS</h3><button class="section-action" id="mapBtn">VIEW MAP ↗</button></div>
+        <button class="stop-row" id="clothingBtn"><span class="stop-icon clothing">◈</span><span><b>Komorebi Boutique</b><small>Clothing · 0.8 km</small></span><span class="stop-arrow">↗</span></button>
+        <button class="stop-row" id="foodBtn"><span class="stop-icon food">◉</span><span><b>Umi no Eki</b><small>Seafood market · 1.4 km</small></span><span class="stop-arrow">↗</span></button>
+        <div class="journey-card"><div class="journey-icon">富</div><div><span>NEXT WAYPOINT</span><b>Jogasaki Lookout</b><small>3.2 km along the coast</small></div><span class="journey-arrow">↗</span></div>
+        <footer class="side-footer"><span>SHIOSAI <i>•</i> A LITTLE MORE ROAD</span><button id="soundBtn">♪ SOUND ON</button></footer>
+      </aside>
+    </section>
+    <div class="bottomline"><span>EARLY ACCESS <i>·</i> SHIZUOKA, JAPAN</span><span>TAKE THE SCENIC ROUTE <b>↗</b></span></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
